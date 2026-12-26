@@ -1,0 +1,423 @@
+/**
+ * FairTyper - Typing Stage, Words & Caret Stylesheet
+ */
+
+:root {
+  --typing-line-height: 48px;
+  --well-pad-y: 22px;
+  --well-pad-x: 26px;
+}
+
+#typing-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  padding: 32px 0;
+  outline: none;
+  cursor: text;
+  width: 100%;
+}
+
+/* Floating Live HUD Bar */
+#live-hud {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+  font-family: var(--font-family-typing, "JetBrains Mono"), "Noto Sans Devanagari", "Mangal", "Kohinoor Devanagari", "Nirmala UI", sans-serif, monospace;
+  font-size: 20px;
+  font-weight: 600;
+  min-height: 32px;
+}
+
+#live-timer {
+  color: var(--main-color);
+  font-size: 26px;
+  letter-spacing: -0.02em;
+}
+
+#live-wpm {
+  color: var(--sub-color);
+  font-variant-numeric: tabular-nums;
+}
+
+#live-acc {
+  color: var(--sub-color);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Recessed Neumorphic Typing Workspace */
+#words-container-wrapper {
+  position: relative;
+  width: 100%;
+  background-color: var(--surface-recessed);
+  box-shadow: var(--neu-inset);
+  border-radius: 14px;
+  padding: var(--well-pad-y) var(--well-pad-x);
+  box-sizing: border-box;
+}
+
+#words-container {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  height: calc(3 * var(--typing-line-height, 44px)); /* Exactly 3 visible lines */
+  overflow: hidden;
+  font-family: var(--font-family-typing, "JetBrains Mono"), "Noto Sans Devanagari", "Mangal", "Kohinoor Devanagari", "Nirmala UI", sans-serif, monospace;
+  font-size: var(--font-size-typing, 24px);
+  line-height: var(--typing-line-height, 44px);
+  user-select: none;
+  position: relative;
+  scroll-behavior: smooth;
+}
+
+/* Word and Letter Styling */
+.word {
+  display: inline-flex;
+  margin-right: 14px;
+  position: relative;
+}
+
+.word.word-line-end {
+  flex-grow: 1;
+}
+
+.word.word-error {
+  border-bottom: 2px dashed var(--error-color);
+}
+.word.word-line-end.word-error {
+  border-bottom: none;
+}
+
+.letter {
+  color: var(--sub-color);
+  transition: color 0.08s ease;
+  position: relative;
+}
+
+.letter.letter-correct {
+  color: var(--correct-color);
+}
+
+.letter.letter-incorrect {
+  color: var(--warm-sand);
+  background-color: var(--error-bg);
+  text-decoration: underline wavy var(--warm-sand);
+  border-radius: 2px;
+}
+
+.letter.letter-extra {
+  color: var(--forest-deep);
+  background-color: var(--warm-sand);
+  text-decoration: underline wavy var(--forest-deep);
+  border-radius: 2px;
+  font-weight: 600;
+}
+
+.letter.letter-missed {
+  color: var(--sage-olive);
+  opacity: 0.78;
+  text-decoration: underline wavy var(--warm-sand);
+}
+
+/* Quote Author Attribution Badge */
+#quote-author-badge {
+  display: none;
+  margin-top: 18px;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--sub-color);
+  text-align: right;
+  font-family: var(--font-family-typing, "JetBrains Mono", monospace);
+}
+
+/* Smooth Animated Caret (Aligned cleanly to recessed well padding) */
+#typing-caret {
+  position: absolute;
+  top: var(--well-pad-y);
+  left: var(--well-pad-x);
+  pointer-events: none;
+  z-index: 10;
+  border-radius: 2px;
+}
+
+/* Smooth transition */
+#typing-caret.caret-smooth {
+  transition: transform 0.085s cubic-bezier(0.2, 0, 0, 1), width 0.085s ease, height 0.085s ease;
+}
+
+/* Caret Style: Smooth vertical line */
+.caret-smooth, .caret-line {
+  background-color: var(--caret-color);
+}
+
+/* Caret Style: Block cursor */
+.caret-block {
+  background-color: var(--caret-color);
+  opacity: 0.38;
+  border-radius: 4px;
+}
+
+/* Caret Style: Underline */
+.caret-underline {
+  background-color: var(--caret-color);
+  height: 3px !important;
+  margin-top: 28px;
+}
+
+/* Caret Style: Outline */
+.caret-outline {
+  border: 2px solid var(--caret-color);
+  background: transparent;
+  border-radius: 3px;
+}
+
+/* Blinking Animation */
+@keyframes caretBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.caret-blinking {
+  animation: caretBlink 1s infinite ease-in-out;
+}
+
+/* Quick Restart Button */
+.restart-bar {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.restart-btn {
+  background: var(--surface-raised);
+  color: var(--sub-color);
+  border: 1px solid var(--neu-hairline);
+  box-shadow: var(--neu-raised-sm);
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  transition: transform 0.2s ease, box-shadow 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+  touch-action: manipulation;
+}
+.restart-btn:hover {
+  color: var(--main-color);
+  background-color: var(--surface-elevated);
+  border-color: var(--border-strong);
+  transform: rotate(180deg);
+}
+.restart-btn:active {
+  background-color: var(--surface-recessed);
+  box-shadow: var(--neu-inset-sm);
+}
+
+/* Action Controls Bar (Restart, Pause, Finish) */
+.restart-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.control-btn {
+  background: var(--surface-raised);
+  color: var(--sub-color);
+  border: 1px solid var(--neu-hairline);
+  box-shadow: var(--neu-raised-sm);
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  transition: all 0.15s ease;
+  touch-action: manipulation;
+}
+.control-btn:hover {
+  color: var(--main-color);
+  background: var(--surface-elevated);
+  border-color: var(--border-strong);
+}
+.control-btn:active {
+  background: var(--surface-recessed);
+  box-shadow: var(--neu-inset-sm);
+}
+
+.btn-finish-zen {
+  background: var(--surface-elevated);
+  border-color: var(--border-strong);
+  color: var(--warm-sand);
+}
+.btn-finish-zen:hover {
+  background: var(--warm-sand);
+  color: var(--forest-deep);
+}
+
+/* Pause Overlay for Untimed & Practice Modes */
+.pause-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--pause-overlay-bg);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  animation: fadeIn 0.15s ease;
+}
+
+.pause-card {
+  background: var(--surface-raised);
+  border: 1px solid var(--neu-hairline);
+  box-shadow: var(--neu-raised-lg);
+  border-radius: 14px;
+  padding: 24px 32px;
+  text-align: center;
+  max-width: 420px;
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.pause-icon {
+  font-size: 32px;
+}
+
+.pause-card h3 {
+  font-size: 18px;
+  color: var(--text-color);
+}
+
+.pause-card p {
+  font-size: 13px;
+  color: var(--sub-color);
+}
+
+.pause-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Responsive Styles for Mobile Portrait (<= 600px) */
+@media (max-width: 600px) {
+  :root {
+    --typing-line-height: 36px;
+    --well-pad-y: 14px;
+    --well-pad-x: 16px;
+  }
+  #typing-stage {
+    padding: 16px 0;
+  }
+  #live-hud {
+    font-size: 16px;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+  #live-timer {
+    font-size: 20px;
+  }
+  #words-container {
+    font-size: clamp(17px, 5vw, 21px);
+    line-height: var(--typing-line-height, 36px);
+    height: calc(3 * var(--typing-line-height, 36px));
+  }
+  .word {
+    margin-right: 10px;
+  }
+  #quote-author-badge {
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .restart-bar {
+    margin-top: 18px;
+  }
+}
+
+/* Very Small Mobile Portrait (<= 360px) */
+@media (max-width: 360px) {
+  :root {
+    --typing-line-height: 32px;
+    --well-pad-y: 12px;
+    --well-pad-x: 12px;
+  }
+  #words-container {
+    font-size: 16px;
+    line-height: var(--typing-line-height, 32px);
+    height: calc(3 * var(--typing-line-height, 32px));
+  }
+  .word {
+    margin-right: 8px;
+  }
+  #live-hud {
+    font-size: 14px;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  #live-timer {
+    font-size: 18px;
+  }
+}
+
+/* Mobile Landscape (max-height: 520px) */
+@media (max-height: 520px) and (orientation: landscape) {
+  :root {
+    --typing-line-height: 32px;
+    --well-pad-y: 10px;
+    --well-pad-x: 14px;
+  }
+  #typing-stage {
+    padding: 4px 0;
+  }
+  #live-hud {
+    margin-bottom: 6px;
+    font-size: 14px;
+    gap: 12px;
+    min-height: 20px;
+  }
+  #live-timer {
+    font-size: 16px;
+  }
+  #words-container {
+    font-size: 17px;
+    line-height: var(--typing-line-height, 32px);
+    height: calc(2 * var(--typing-line-height, 32px)); /* 2 visible lines to avoid pushing out of landscape viewport */
+  }
+  .word {
+    margin-right: 10px;
+  }
+  .restart-bar {
+    margin-top: 8px;
+  }
+  .restart-btn {
+    min-height: 36px;
+    min-width: 36px;
+    padding: 4px 10px;
+    font-size: 15px;
+  }
+  #quote-author-badge {
+    margin-top: 6px;
+    font-size: 12px;
+  }
+}

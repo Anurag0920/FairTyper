@@ -1,0 +1,516 @@
+/**
+ * FairTyper - Header, Navigation & Footer Stylesheet
+ */
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  transition: opacity 0.3s ease;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.brand-name {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3vw, 27px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: var(--text-color);
+}
+.brand-name span {
+  color: var(--main-color);
+  font-style: italic;
+  font-weight: 600;
+}
+.brand-badge {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  background-color: var(--surface-recessed);
+  color: var(--text-secondary);
+  padding: 3px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--neu-hairline);
+  box-shadow: var(--neu-inset-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Nav Utility Icons */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-btn {
+  background-color: var(--surface-raised);
+  color: var(--sub-color);
+  border: 1px solid var(--neu-hairline);
+  box-shadow: var(--neu-raised-sm);
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  min-width: 38px;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.14s ease, box-shadow 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+.icon-btn:hover {
+  color: var(--warm-sand);
+  background-color: var(--surface-elevated);
+  transform: translateY(-1px);
+}
+.icon-btn:active {
+  transform: translateY(1px);
+  background-color: var(--surface-recessed);
+  box-shadow: var(--neu-inset-sm);
+}
+.icon-btn.active {
+  color: var(--warm-sand);
+  background-color: var(--surface-recessed);
+  box-shadow: var(--neu-inset-sm);
+}
+.icon-btn.muted {
+  opacity: 0.58;
+}
+
+/* Mode Selection Bar (Neumorphic Soft UI Tray) */
+.mode-bar-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 26px;
+  width: 100%;
+  transition: opacity 0.3s ease;
+}
+
+.mode-bar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  background-color: var(--surface-raised);
+  border: 1px solid var(--neu-hairline);
+  border-radius: 14px;
+  padding: 6px 8px;
+  gap: 5px;
+  max-width: 100%;
+  box-shadow: var(--neu-raised);
+}
+
+.mode-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.divider {
+  width: 1px;
+  height: 18px;
+  background-color: var(--sub-color);
+  opacity: 0.22;
+  margin: 0 5px;
+}
+
+.mode-btn, .param-btn, .toggle-pill-btn {
+  background: transparent;
+  color: var(--sub-color);
+  border: 1px solid transparent;
+  padding: 6px 12px;
+  border-radius: 9px;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  touch-action: manipulation;
+}
+
+.mode-btn:hover, .param-btn:hover, .toggle-pill-btn:hover {
+  color: var(--ivory-cream);
+  background-color: var(--surface-elevated);
+}
+
+.mode-btn:active, .param-btn:active, .toggle-pill-btn:active {
+  background-color: var(--surface-recessed);
+  box-shadow: var(--neu-inset-sm);
+}
+
+.mode-btn.active, .param-btn.active, .toggle-pill-btn.active {
+  background-color: var(--surface-recessed);
+  color: var(--warm-sand);
+  box-shadow: var(--neu-inset-sm);
+  border-color: var(--neu-hairline);
+}
+
+/* Footer & Global Shortcuts */
+footer {
+  margin-top: auto;
+  padding-top: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--sub-color);
+  font-size: 13px;
+  transition: opacity 0.3s ease;
+  width: 100%;
+}
+
+.footer-shortcuts {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+kbd {
+  display: inline-block;
+  background-color: var(--surface-raised);
+  border: 1px solid var(--neu-hairline);
+  border-radius: 5px;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-family: var(--font-mono-ui);
+  color: var(--text-color);
+  box-shadow: var(--neu-raised-sm);
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.footer-links a, .footer-cmd-btn {
+  color: var(--sub-color);
+  text-decoration: none;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-size: 13px;
+  transition: color 0.15s ease;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+.footer-links a:hover, .footer-cmd-btn:hover {
+  color: var(--main-color);
+}
+
+/* Zen focus during active typing */
+.typing-in-progress header,
+.typing-in-progress .mode-bar-wrapper,
+.typing-in-progress footer {
+  opacity: 0.15;
+}
+.typing-in-progress header:hover,
+.typing-in-progress .mode-bar-wrapper:hover,
+.typing-in-progress footer:hover {
+  opacity: 0.9;
+}
+
+/* Responsive Breakpoints: Tablet & Mobile Portrait (<= 768px and <= 600px) */
+@media (max-width: 768px) {
+  header {
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .brand-name {
+    font-size: 19px;
+  }
+  .brand-badge {
+    display: none;
+  }
+  .nav-actions {
+    gap: 4px;
+  }
+  .icon-btn {
+    padding: 6px 8px;
+    font-size: 15px;
+    min-width: 38px;
+    min-height: 38px;
+  }
+  .mode-bar-wrapper {
+    margin-bottom: 14px;
+  }
+  .mode-bar {
+    border-radius: 8px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .mode-group {
+    justify-content: center;
+  }
+  .mode-btn, .param-btn, .toggle-pill-btn {
+    padding: 5px 8px;
+    font-size: 11.5px;
+    min-height: 34px;
+  }
+  .divider {
+    display: none;
+  }
+  footer {
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 20px;
+    text-align: center;
+  }
+  .footer-shortcuts {
+    display: none;
+  }
+}
+
+/* Small Mobile Portrait (<= 360px, e.g. 320px Galaxy Fold / iPhone SE) */
+@media (max-width: 360px) {
+  .brand-name {
+    font-size: 16px;
+  }
+  .nav-actions {
+    gap: 2px;
+  }
+  .icon-btn {
+    padding: 4px 6px;
+    font-size: 14px;
+    min-width: 34px;
+    min-height: 34px;
+  }
+  .mode-btn, .param-btn, .toggle-pill-btn {
+    padding: 4px 6px;
+    font-size: 10.5px;
+    gap: 3px;
+  }
+}
+
+/* Header Daily Goal & Streak Widget (Phase 6) */
+.header-goal-widget {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--surface-raised);
+  border: 1px solid var(--neu-hairline);
+  box-shadow: var(--neu-raised-sm);
+  padding: 5px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.14s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+.header-goal-widget:hover {
+  background-color: var(--surface-elevated);
+  border-color: var(--border-strong);
+}
+.header-goal-widget:active {
+  background-color: var(--surface-recessed);
+  box-shadow: var(--neu-inset-sm);
+}
+.header-goal-widget:focus-visible {
+  outline: 2px solid var(--main-color);
+  outline-offset: 2px;
+}
+.goal-streak-badge {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--main-color);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.goal-mini-bar {
+  width: 50px;
+  height: 7px;
+  background-color: var(--surface-recessed);
+  box-shadow: var(--neu-inset-sm);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.goal-mini-fill {
+  height: 100%;
+  background-color: var(--main-color);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+.goal-mini-fill.goal-completed {
+  background-color: var(--sage-olive);
+  border-right: 2px solid var(--warm-sand);
+}
+.goal-time-label {
+  font-size: 11px;
+  font-family: var(--font-family-typing, monospace);
+  color: var(--sub-color);
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .header-goal-widget {
+    padding: 3px 6px;
+    gap: 5px;
+  }
+  .goal-mini-bar {
+    width: 32px;
+    height: 5px;
+  }
+  .goal-time-label {
+    display: none;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  header {
+    margin-bottom: 4px;
+  }
+  .brand-name {
+    font-size: 16px;
+  }
+  .brand-badge {
+    display: none;
+  }
+  .icon-btn {
+    padding: 4px 6px;
+    font-size: 13px;
+    min-width: 30px;
+    min-height: 30px;
+  }
+  .mode-bar-wrapper {
+    margin-bottom: 6px;
+  }
+  .mode-btn, .param-btn, .toggle-pill-btn {
+    padding: 3px 6px;
+    font-size: 10.5px;
+    min-height: 26px;
+  }
+  footer {
+    padding-top: 8px;
+  }
+  .footer-shortcuts {
+    display: none;
+  }
+  .typing-in-progress header,
+  .typing-in-progress .mode-bar-wrapper {
+    display: none;
+  }
+}
+
+/* PWA Connectivity Badge & Install Button (Phase 7) */
+.network-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface-recessed);
+  border: 1px solid var(--neu-hairline);
+  box-shadow: var(--neu-inset-sm);
+  padding: 4px 11px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-family: var(--font-mono-ui);
+  color: var(--sub-color);
+  user-select: none;
+}
+
+.network-status-badge .network-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--warm-sand);
+}
+
+.network-status-badge.online-restored {
+  color: var(--ivory-cream);
+  border-color: var(--sage-olive);
+}
+
+.network-status-badge.online-restored .network-dot {
+  background: var(--sage-olive);
+}
+
+.pwa-install-btn {
+  color: var(--main-color);
+  position: relative;
+}
+
+.pwa-install-btn:hover {
+  background: var(--surface-elevated);
+}
+
+/* PWA Update Notification Banner */
+.pwa-update-banner {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--surface-raised);
+  border: 1px solid var(--neu-hairline);
+  border-left: 4px solid var(--main-color);
+  border-radius: 12px;
+  padding: 12px 18px;
+  box-shadow: var(--neu-raised-lg);
+  animation: slideUpFade 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  max-width: 420px;
+}
+
+.pwa-update-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-color);
+}
+
+.pwa-update-icon {
+  font-size: 18px;
+  color: var(--main-color);
+}
+
+.pwa-update-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .pwa-update-banner {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .pwa-update-actions {
+    justify-content: flex-end;
+  }
+}

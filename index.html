@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="FairTyper — Distraction-free bilingual English and Hindi typing speed studio with mechanical acoustics, personal library, and offline analytics." />
+  <title>FairTyper | Bilingual Typing Studio</title>
+
+  <!-- Favicon & PWA Manifest -->
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#17251F" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FairTyper" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+
+  <!-- Offline-First Local Typography (Zero external font dependencies) -->
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="./css/themes.css" />
+  <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="./css/header-footer.css" />
+  <link rel="stylesheet" href="./css/typing.css" />
+  <link rel="stylesheet" href="./css/results.css" />
+  <link rel="stylesheet" href="./css/modal.css" />
+  <link rel="stylesheet" href="./css/keyboard.css" />
+  <link rel="stylesheet" href="./css/command-palette.css" />
+</head>
+<body>
+
+  <!-- Hidden text input capturing physical and mobile virtual keyboard typing -->
+  <input
+    type="text"
+    id="hidden-input"
+    autocomplete="off"
+    autocorrect="off"
+    autocapitalize="none"
+    spellcheck="false"
+    inputmode="text"
+    aria-label="Typing input capture"
+    tabindex="-1"
+  />
+
+  <!-- Main Application Wrapper -->
+  <div id="app-container">
+    
+    <!-- Header -->
+    <header>
+      <div class="brand" id="brand-logo" title="FairTyper Home" role="button" tabindex="0" aria-label="FairTyper Home - Reset to typing stage">
+        <h1 class="brand-name">Fair<span>Typer</span></h1>
+        <span class="brand-badge">Bilingual</span>
+      </div>
+
+      <!-- Daily Practice Goal & Streak Header Widget (Phase 6) -->
+      <div class="header-goal-widget" id="header-goal-widget" title="Daily Practice Goal & Streak (Click for details)" tabindex="0" role="button" aria-label="Daily Practice Goal and Streak">
+        <span class="goal-streak-badge" id="header-streak-badge">🔥 <span id="header-streak-count">0</span></span>
+        <div class="goal-mini-bar" id="header-goal-bar" title="Daily Goal Progress">
+          <div class="goal-mini-fill" id="header-goal-fill" style="width: 0%;"></div>
+        </div>
+        <span class="goal-time-label" id="header-goal-label">0/15m</span>
+      </div>
+
+      <!-- Network Connectivity Indicator (Phase 7) -->
+      <div class="network-status-badge" id="network-status-badge" style="display:none;" title="Network Connectivity" role="status" aria-live="polite">
+        <span class="network-dot"></span>
+        <span class="network-label" id="network-status-label">Offline</span>
+      </div>
+
+      <nav class="nav-actions" aria-label="Quick tools and settings">
+        <button class="icon-btn pwa-install-btn" id="btn-pwa-install" style="display:none;" title="Install FairTyper App" aria-label="Install FairTyper App">📲</button>
+        <button class="icon-btn" id="btn-sound-toggle" title="Toggle Mechanical Audio (Mute/Unmute)" aria-label="Toggle mechanical typing sound" aria-pressed="true">🔊</button>
+        <button class="icon-btn" id="btn-music-toggle" title="Toggle Musical Typing (OFF)" aria-label="Toggle background musical mode" aria-pressed="false">🎵</button>
+        <button class="icon-btn" id="btn-keyboard-toggle" title="Toggle Virtual Keyboard Guide" aria-label="Toggle on-screen virtual keyboard" aria-pressed="false">⌨️</button>
+        <button class="icon-btn" id="btn-stats" title="Statistics & Progress History" aria-label="Open statistics and progress history">📊</button>
+        <button class="icon-btn" id="btn-achievements" title="Achievements & Badges" aria-label="Open achievements gallery">🏆</button>
+        <button class="icon-btn" id="btn-settings" title="Settings & Customization" aria-label="Open settings and preferences">⚙️</button>
+      </nav>
+    </header>
+
+    <!-- Mode & Filter Selector Bar -->
+    <div class="mode-bar-wrapper">
+      <div class="mode-bar">
+        <!-- Language Switcher (Phase 5.2) -->
+        <div class="mode-group" id="lang-group">
+          <button class="mode-btn active" data-lang="en" id="btn-lang-en" title="English Typing">🇬🇧 en</button>
+          <button class="mode-btn" data-lang="hi" id="btn-lang-hi" title="Hindi (हिंदी) Typing">🇮🇳 हिंदी</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Test Modes -->
+        <div class="mode-group" id="modes-group">
+          <button class="mode-btn active" data-mode="time">⏱️ time</button>
+          <button class="mode-btn" data-mode="words">📝 words</button>
+          <button class="mode-btn" data-mode="quote">💬 quote</button>
+          <button class="mode-btn" data-mode="code">&lt;/&gt; code</button>
+          <button class="mode-btn" data-mode="zen">🧘 zen</button>
+          <button class="mode-btn" data-mode="custom">✏️ custom</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Hindi Specific Category & Difficulty Selectors -->
+        <div class="mode-group" id="params-hindi-cat" style="display:none;">
+          <button class="param-btn active" data-hicat="all">सब</button>
+          <button class="param-btn" data-hicat="sentences">वाक्य</button>
+          <button class="param-btn" data-hicat="matra_drills">मात्राएँ</button>
+          <button class="param-btn" data-hicat="conjunct_drills">संयुक्ताक्षर</button>
+          <button class="param-btn" data-hicat="short_paragraphs">अनुच्छेद</button>
+        </div>
+
+        <div class="mode-group" id="params-hindi-diff" style="display:none;">
+          <button class="param-btn" data-hidiff="beginner">सरल</button>
+          <button class="param-btn active" data-hidiff="intermediate">मध्यम</button>
+          <button class="param-btn" data-hidiff="advanced">कठिन</button>
+        </div>
+
+        <!-- Mode Specific Parameters -->
+        <div class="mode-group" id="params-time">
+          <button class="param-btn" data-param="15">15</button>
+          <button class="param-btn active" data-param="30">30</button>
+          <button class="param-btn" data-param="60">60</button>
+          <button class="param-btn" data-param="120">120</button>
+        </div>
+
+        <div class="mode-group" id="params-words" style="display:none;">
+          <button class="param-btn" data-param="10">10</button>
+          <button class="param-btn active" data-param="25">25</button>
+          <button class="param-btn" data-param="50">50</button>
+          <button class="param-btn" data-param="100">100</button>
+        </div>
+
+        <div class="mode-group" id="params-quote" style="display:none;">
+          <button class="param-btn" data-param="short">short</button>
+          <button class="param-btn active" data-param="medium">medium</button>
+          <button class="param-btn" data-param="long">long</button>
+        </div>
+
+        <div class="mode-group" id="params-custom" style="display:none;">
+          <button class="param-btn active" data-param="0">full</button>
+          <button class="param-btn" data-param="30">30s</button>
+          <button class="param-btn" data-param="60">60s</button>
+          <button class="param-btn" data-param="120">120s</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Modifiers -->
+        <div class="mode-group">
+          <button class="toggle-pill-btn" id="toggle-punctuation" title="Toggle Punctuation" aria-pressed="false">@ punct</button>
+          <button class="toggle-pill-btn" id="toggle-numbers" title="Toggle Numbers" aria-pressed="false"># nums</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Typing Stage -->
+    <main id="typing-stage" tabindex="0" aria-label="Typing area. Press any key or tap to begin typing.">
+      <!-- Live HUD -->
+      <div id="live-hud">
+        <div id="live-timer">30s</div>
+        <div id="live-wpm">0 WPM</div>
+        <div id="live-apm" style="display:none; color:var(--main-color); font-weight:600;">0 APM</div>
+        <div id="live-acc">100%</div>
+        <div id="live-cpm" style="display:none; color:var(--sub-color);">0 CPM</div>
+        <div id="live-kpm" style="display:none; color:var(--sub-color);">0 KPM</div>
+      </div>
+
+      <!-- Words & Smooth Caret Area -->
+      <div id="words-container-wrapper">
+        <div id="typing-caret" class="typing-caret caret-smooth"></div>
+        <div id="words-container"></div>
+
+        <!-- Pause Overlay (Task 1) -->
+        <div id="pause-overlay" class="pause-overlay" style="display:none;">
+          <div class="pause-card">
+            <span class="pause-icon">⏸️</span>
+            <h3>Practice Paused</h3>
+            <p>Active timer is paused. Progress is safely preserved.</p>
+            <div class="pause-actions">
+              <button class="btn" id="btn-resume-overlay">▶ Resume Practice (Esc)</button>
+              <button class="btn btn-secondary" id="btn-finish-overlay">⏹️ Finish Test</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quote Author Badge -->
+      <div id="quote-author-badge"></div>
+
+      <!-- Action Controls (Restart, Pause, Finish) -->
+      <div class="restart-bar">
+        <button class="control-btn" id="btn-pause-test" title="Pause Practice Session (Esc)" style="display:none;">
+          <span id="btn-pause-icon">⏸️</span> <span id="btn-pause-label">Pause</span>
+        </button>
+        <button class="restart-btn" id="btn-restart" title="Restart test (Tab or Esc)" aria-label="Restart typing test">
+          🔄
+        </button>
+        <button class="control-btn btn-finish-zen" id="btn-finish-test" title="Finish Practice Session" style="display:none;">
+          ⏹️ Finish Test
+        </button>
+      </div>
+    </main>
+
+    <!-- Optional Interactive Virtual Keyboard -->
+    <section id="virtual-keyboard-container" aria-label="Visual Touch Typing Keyboard"></section>
+
+    <!-- Post-Test Results Screen -->
+    <section id="results-stage" aria-label="Typing Test Results">
+      <!-- Personal Best Celebration Banner -->
+      <div id="res-pb-banner"></div>
+
+      <!-- Daily Goal & Streak Progress Banner (Phase 6) -->
+      <div class="results-daily-progress" id="res-daily-progress">
+        <div class="daily-progress-info">
+          <span class="daily-goal-text">🎯 Daily Goal: <strong id="res-goal-time">0m / 15m</strong> (<span id="res-goal-pct">0%</span>)</span>
+          <span class="daily-streak-text">🔥 <strong id="res-streak-count">0</strong> Day Streak</span>
+        </div>
+        <div class="daily-goal-progress-bar">
+          <div class="daily-goal-progress-fill" id="res-goal-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Hero Metrics -->
+      <div class="results-hero-grid">
+        <div class="results-hero-stat">
+          <span class="results-hero-label" id="res-hero-label">Speed</span>
+          <span class="results-hero-val" id="res-wpm">0</span>
+          <div id="res-hindi-hero-container" style="display:none; margin-top:6px;">
+            <span class="results-hero-label">Hindi Akshara Speed</span>
+            <div class="results-hero-val highlight-val" id="res-apm" style="font-size:38px; line-height:1.1;">0 <span style="font-size:16px;">APM</span></div>
+          </div>
+          <span class="results-hero-label">Accuracy: <strong id="res-acc" style="color:var(--text-color);">100%</strong></span>
+        </div>
+
+        <div class="results-sub-grid">
+          <div class="res-sub-card">
+            <div class="res-sub-label">Raw Speed</div>
+            <div class="res-sub-val" id="res-raw">0</div>
+          </div>
+          <div class="res-sub-card">
+            <div class="res-sub-label">Consistency</div>
+            <div class="res-sub-val" id="res-consistency">100%</div>
+          </div>
+          <div class="res-sub-card">
+            <div class="res-sub-label">Test Time</div>
+            <div class="res-sub-val" id="res-time">30s</div>
+          </div>
+          <div class="res-sub-card">
+            <div class="res-sub-label">Net CPM (Chars/min)</div>
+            <div class="res-sub-val" id="res-cpm">0</div>
+          </div>
+          <div class="res-sub-card">
+            <div class="res-sub-label">KPM (Keystrokes/min)</div>
+            <div class="res-sub-val" id="res-kpm">0</div>
+          </div>
+          <div class="res-sub-card">
+            <div class="res-sub-label">Rhythm Score</div>
+            <div class="res-sub-val" id="res-rhythm-score">100%</div>
+          </div>
+          <div class="res-sub-card" id="card-res-gpm" style="display:none;">
+            <div class="res-sub-label">Hindi GPM (Graphemes/min)</div>
+            <div class="res-sub-val" id="res-gpm">0</div>
+          </div>
+          <div class="res-sub-card" id="card-res-aksharas" style="display:none;">
+            <div class="res-sub-label">Hindi Aksharas (Correct / Errors)</div>
+            <div class="res-sub-val" id="res-aksharas-detail">0 / 0</div>
+          </div>
+          <div class="res-sub-card" id="card-res-hindi-acc" style="display:none;">
+            <div class="res-sub-label">Hindi Accuracy / Error Rate</div>
+            <div class="res-sub-val" id="res-hindi-acc-detail">100% / 0%</div>
+          </div>
+          <div class="res-sub-card res-sub-card-wide">
+            <div class="res-sub-label">Characters (Correct / Incorrect / Extra / Missed)</div>
+            <div class="res-sub-val" id="res-chars" style="font-size:18px;">0 / 0 / 0 / 0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Canvas Results Chart -->
+      <div class="chart-container">
+        <canvas id="results-chart-canvas"></canvas>
+        <div id="chart-tooltip"></div>
+      </div>
+
+      <!-- Detailed Typing Rhythm & Cadence Analytics (Tasks 4 & 5) -->
+      <div id="res-rhythm-section" class="results-rhythm-container">
+        <div class="rhythm-header">
+          <div class="rhythm-title-group">
+            <span class="rhythm-icon">⏱️</span>
+            <h4>Typing Rhythm & Inter-Key Latency</h4>
+          </div>
+          <button class="btn btn-outline btn-sm" id="btn-toggle-rhythm-details" aria-expanded="false" aria-controls="rhythm-details-grid">Details ▾</button>
+        </div>
+        <div class="rhythm-grid is-collapsed" id="rhythm-details-grid">
+          <div class="rhythm-card">
+            <span class="rhythm-label">Mean Inter-Key Interval</span>
+            <span class="rhythm-val" id="res-rhythm-mean">0 ms</span>
+          </div>
+          <div class="rhythm-card">
+            <span class="rhythm-label">Median Interval</span>
+            <span class="rhythm-val" id="res-rhythm-median">0 ms</span>
+          </div>
+          <div class="rhythm-card">
+            <span class="rhythm-label">Fastest / Slowest</span>
+            <span class="rhythm-val" id="res-rhythm-range">0 / 0 ms</span>
+          </div>
+          <div class="rhythm-card">
+            <span class="rhythm-label">Interval Std Dev</span>
+            <span class="rhythm-val" id="res-rhythm-stddev">0 ms</span>
+          </div>
+          <div class="rhythm-card">
+            <span class="rhythm-label">Burstiness Index (B)</span>
+            <span class="rhythm-val" id="res-rhythm-burstiness">0.00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Problem Keys Diagnostic -->
+      <div id="res-problem-keys"></div>
+
+      <!-- Actions -->
+      <div class="results-actions-bar">
+        <button class="btn" id="btn-res-next">▶ Next Test (Tab)</button>
+        <button class="btn btn-secondary" id="btn-res-repeat">🔁 Repeat Test</button>
+        <button class="btn btn-outline" id="btn-res-share">📋 Share Result</button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-shortcuts">
+        <span><kbd>tab</kbd> to restart</span>
+        <span><kbd>ctrl</kbd> + <kbd>k</kbd> command palette</span>
+      </div>
+      <div class="footer-links">
+        <button class="footer-cmd-btn" id="btn-footer-cmd" type="button">⌘ Commands</button>
+        <span>FairTyper • Bilingual Typing Studio</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Modal Dialog Containers -->
+  <div id="stats-modal-container" style="display:none;"></div>
+  <div id="settings-modal-container" style="display:none;"></div>
+  <div id="achievements-modal-container" style="display:none;"></div>
+  <div id="cmd-palette-container" style="display:none;"></div>
+
+  <!-- Custom Text Studio & Personal Library Modal Container (Phase 9) -->
+  <div id="custom-text-modal" style="display:none;"></div>
+
+  <!-- iOS Add to Home Screen Modal (Phase 7) -->
+  <div id="ios-install-modal" style="display:none;">
+    <div class="modal-backdrop">
+      <div class="modal-card" style="max-width: 420px;" role="dialog" aria-modal="true" aria-labelledby="ios-install-title">
+        <div class="modal-header">
+          <div class="modal-title-group">
+            <span class="modal-icon" aria-hidden="true">📲</span>
+            <h2 id="ios-install-title">Install FairTyper on iOS</h2>
+          </div>
+          <button class="modal-close-btn" id="btn-close-ios-modal" aria-label="Close modal">✕</button>
+        </div>
+        <div class="modal-body" style="font-size: 14px; line-height: 1.6; color: var(--text-color);">
+          <p>Install FairTyper to your Home Screen for a distraction-free, full-screen offline typing experience:</p>
+          <ol style="margin: 12px 0 16px 20px; padding: 0;">
+            <li style="margin-bottom: 8px;">Tap the <strong>Share</strong> button in Safari's bottom toolbar.</li>
+            <li style="margin-bottom: 8px;">Scroll down and select <strong>Add to Home Screen</strong>.</li>
+            <li>Tap <strong>Add</strong> in the top-right corner.</li>
+          </ol>
+          <div style="display:flex; justify-content:flex-end;">
+            <button class="btn" id="btn-dismiss-ios-modal">Got it</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PWA Update Notification Banner (Phase 7) -->
+  <div id="pwa-update-banner" class="pwa-update-banner" style="display:none;" role="alert">
+    <div class="pwa-update-content">
+      <span class="pwa-update-icon">⚡</span>
+      <span class="pwa-update-text">An update is available for FairTyper.</span>
+    </div>
+    <div class="pwa-update-actions">
+      <button class="btn btn-sm" id="btn-pwa-update-now">Update Now</button>
+      <button class="btn btn-secondary btn-sm" id="btn-pwa-update-dismiss">Later</button>
+    </div>
+  </div>
+
+  <!-- Achievement Toasts Container -->
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Application Entry Point -->
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

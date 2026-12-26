@@ -1,0 +1,21 @@
+{
+  "name": "fairtyper",
+  "version": "1.0.0",
+  "description": "FairTyper - Strictly frontend-only typing speed test, Web Audio mechanical sound synthesizer, IndexedDB analytics & local achievements.",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "dev": "node scripts/serve.js",
+    "test": "node tests/test-phase1-calculations.js && node tests/test-phase2-mobile-keyboard.js && node tests/test-phase3-analytics.js && node tests/test-phase4-musical-audio.js"
+  },
+  "keywords": [
+    "typing-test",
+    "monkeytype-alternative",
+    "web-audio-api",
+    "indexeddb",
+    "vanilla-js",
+    "frontend-only"
+  ],
+  "author": "FairTyper Team",
+  "license": "MIT"
+}

@@ -1,0 +1,124 @@
+/**
+ * FairTyper - Permanent Forest & Ivory Neumorphic Design System
+ *
+ * Official Core Brand Palette:
+ * - Deep Forest:  #17251F
+ * - Forest Green: #344B3A
+ * - Sage Olive:   #65745A
+ * - Muted Olive:  #A6A078
+ * - Warm Sand:    #D6C99A
+ * - Ivory Cream:  #F1EBDD
+ *
+ * Lighting & shadow values are calculated darker and lighter surface variations
+ * of Deep Forest & Forest Green for cohesive dark Soft UI depth.
+ */
+
+:root {
+  /* Official 6-Color Core Palette */
+  --forest-deep: #17251F;
+  --forest-green: #344B3A;
+  --sage-olive: #65745A;
+  --muted-olive: #A6A078;
+  --warm-sand: #D6C99A;
+  --ivory-cream: #F1EBDD;
+
+  /* Neumorphic Surface Hierarchy (Calculated variations of Deep Forest -> Forest Green) */
+  --surface-base: #17251F;
+  --surface-raised: #1C2D25;
+  --surface-recessed: #121E19;
+  --surface-elevated: #23372D;
+  --neu-light: rgba(66, 95, 75, 0.40);
+  --neu-light-strong: rgba(101, 116, 90, 0.28);
+  --neu-dark: rgba(9, 15, 12, 0.86);
+  --neu-hairline: rgba(101, 116, 90, 0.14);
+
+  /* Dual-Direction Soft UI Depth System */
+  --neu-raised: -5px -5px 11px var(--neu-light), 5px 5px 12px var(--neu-dark);
+  --neu-raised-sm: -3px -3px 7px var(--neu-light), 3px 3px 8px var(--neu-dark);
+  --neu-raised-lg: -7px -7px 16px var(--neu-light), 8px 8px 18px var(--neu-dark);
+  --neu-inset: inset 4px 4px 9px var(--neu-dark), inset -4px -4px 9px var(--neu-light);
+  --neu-inset-sm: inset 2px 2px 5px var(--neu-dark), inset -2px -2px 5px var(--neu-light);
+  --neu-flat: none;
+
+  /* Warm Sand Tactile Button Lighting */
+  --neu-sand-raised: -3px -3px 7px rgba(241, 235, 221, 0.14), 4px 4px 10px var(--neu-dark);
+  --neu-sand-inset: inset 3px 3px 6px rgba(23, 37, 31, 0.55), inset -2px -2px 5px rgba(241, 235, 221, 0.35);
+
+  /* Background & Surface Aliases */
+  --bg-color: var(--surface-base);
+  --bg-primary: var(--surface-base);
+  --bg-secondary: var(--forest-green);
+  --bg-alt-color: var(--surface-elevated);
+  --sub-alt-color: var(--surface-raised);
+  --bg-surface: var(--surface-raised);
+  --card-bg: var(--surface-base);
+
+  /* Typography Hierarchy */
+  --text-color: var(--ivory-cream);
+  --text-primary: var(--ivory-cream);
+  --text-secondary: var(--warm-sand);
+  --sub-color: var(--muted-olive);
+  --text-muted: var(--muted-olive);
+
+  /* Accents & Interactive Tokens */
+  --main-color: var(--warm-sand);
+  --caret-color: var(--warm-sand);
+  --accent: var(--warm-sand);
+  --accent-color: var(--warm-sand);
+  --accent-secondary: var(--sage-olive);
+
+  /* Borders, Dividers & States */
+  --border-color: var(--neu-hairline);
+  --border-subtle: rgba(166, 160, 120, 0.16);
+  --border-strong: rgba(214, 201, 154, 0.45);
+  --hover-bg: var(--surface-elevated);
+  --active-bg: var(--surface-recessed);
+  --focus-ring: var(--warm-sand);
+  --disabled-bg: var(--surface-recessed);
+  --disabled-text: rgba(166, 160, 120, 0.48);
+
+  /* Typing & Semantic Status Tokens */
+  --correct-color: var(--ivory-cream);
+  --success-color: var(--sage-olive);
+  --success-text: var(--warm-sand);
+  --success-bg: rgba(101, 116, 90, 0.24);
+  --warning-color: var(--warm-sand);
+  --error-color: var(--warm-sand);
+  --error-extra-color: var(--muted-olive);
+  --error-bg: rgba(214, 201, 154, 0.16);
+
+  /* Overlays & Shadow Aliases */
+  --backdrop-bg: rgba(23, 37, 31, 0.84);
+  --pause-overlay-bg: rgba(18, 30, 25, 0.90);
+  --shadow-soft: var(--neu-raised-sm);
+  --shadow-elevated: var(--neu-raised-lg);
+  --accent-glow: rgba(214, 201, 154, 0.12);
+
+  /* Editorial UI Typography Tokens (Local-first, Devanagari-safe, zero external requests) */
+  --font-display: "Iowan Old Style", "Sitka Heading", "Palatino Linotype", Georgia, "Noto Serif Devanagari", "Kohinoor Devanagari", "Nirmala UI", serif;
+  --font-sans: "Segoe UI Variable Text", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", sans-serif;
+  --font-mono-ui: "Cascadia Code", "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", "Noto Sans Devanagari", "Nirmala UI", monospace;
+
+  /* Fluid Type Scale & Line Heights */
+  --text-xs: 11.5px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-lg: 17px;
+  --text-xl: 21px;
+  --text-2xl: 26px;
+  --leading-tight: 1.2;
+  --leading-snug: 1.38;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.7;
+}
+
+/* Reduced Neumorphic Shadow Intensity for Compact Mobile Viewports */
+@media (max-width: 600px) {
+  :root {
+    --neu-raised: -3px -3px 7px var(--neu-light), 3px 3px 8px var(--neu-dark);
+    --neu-raised-sm: -2px -2px 5px var(--neu-light), 2px 2px 5px var(--neu-dark);
+    --neu-raised-lg: -4px -4px 10px var(--neu-light), 5px 5px 11px var(--neu-dark);
+    --neu-inset: inset 3px 3px 6px var(--neu-dark), inset -3px -3px 6px var(--neu-light);
+    --neu-inset-sm: inset 2px 2px 4px var(--neu-dark), inset -2px -2px 4px var(--neu-light);
+  }
+}
