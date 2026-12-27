@@ -70,6 +70,7 @@ FairTyper/
 ├── netlify.toml                # Netlify security headers, MIME types & cache rules
 ├── _redirects                  # Static host SPA routing fallback
 ├── package.json                # Project metadata & npm scripts
+├── LICENSE                     # MIT License
 ├── assets/
 │   ├── favicon.svg             # Forest & Ivory SVG icon
 │   ├── icon-*.png              # Standard & maskable PWA icons (192x192, 512x512)
@@ -198,4 +199,4 @@ Active client-side release verified by **17 automated Node.js test suites (576 a
 
 ## License
 
-No standalone `LICENSE` file has been specified in the repository root yet (note that `package.json` includes a `"license": "MIT"` metadata field). Licensing terms are not formally established until a `LICENSE` file is added.
+This project is licensed under the **MIT License** — see the [LICENSE](./LICENSE) file for full details (Copyright © 2026 Anurag Chaudhary).
